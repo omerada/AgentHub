@@ -56,9 +56,10 @@ if __name__ == "__main__":
 
 1. Fork the repo and create a feature branch
 2. Make your changes
-3. Ensure code passes linting: `ruff check .`
-4. Write a clear PR description
-5. Submit!
+3. Ensure tests pass: `pytest tests/ -v`
+4. Ensure code passes linting: `ruff check .`
+5. Write a clear PR description
+6. Submit!
 
 ## Reporting Issues
 

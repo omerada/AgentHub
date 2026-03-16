@@ -42,6 +42,10 @@ python run_agent.py blog "Write a blog post about autonomous agents"
 - **OpenRouter / OpenAI Compatible** — Use any LLM provider
 - **Modular Architecture** — Easy to extend, customize, or chain agents
 - **Pipeline Support** — Chain multiple agents for complex workflows
+- **Auto Retry** — Exponential backoff on LLM failures
+- **Step Callbacks** — Monitor agent reasoning in real-time
+- **Structured Logging** — Built-in Python logging for debugging
+- **Docker Ready** — One-command deployment with Docker Compose
 
 ---
 
@@ -255,6 +259,36 @@ examples/
 └── content_pipeline.py      # Content marketing pipeline
 run_agent.py                 # CLI runner
 server.py                    # FastAPI server
+tests/                       # Test suite (pytest)
+Dockerfile                   # Container build
+docker-compose.yml           # One-command deploy
+```
+
+---
+
+## 🐳 Docker
+
+```bash
+# Build and run with Docker Compose
+docker compose up --build
+
+# Or with plain Docker
+docker build -t agenthub .
+docker run -p 8000:8000 --env-file .env agenthub
+```
+
+The API will be available at `http://localhost:8000`.
+
+---
+
+## 🧪 Testing
+
+```bash
+# Install dev dependencies
+pip install -e ".[dev]"
+
+# Run tests
+pytest tests/ -v
 ```
 
 ---
@@ -266,6 +300,10 @@ server.py                    # FastAPI server
 - [x] CLI runner
 - [x] FastAPI REST API
 - [x] Memory system
+- [x] Docker support
+- [x] Automatic retry with backoff
+- [x] Step callbacks for monitoring
+- [x] Comprehensive test suite
 - [ ] Streaming responses
 - [ ] Agent-to-agent communication
 - [ ] Persistent vector memory (ChromaDB / Qdrant)
@@ -274,7 +312,6 @@ server.py                    # FastAPI server
 - [ ] More agents: Email Agent, Data Analyst, Resume Builder, Legal Reviewer
 - [ ] Plugin system for community agents
 - [ ] LangSmith / Langfuse tracing integration
-- [ ] Docker support
 
 ---
 

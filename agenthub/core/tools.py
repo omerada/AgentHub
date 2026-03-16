@@ -17,6 +17,9 @@ class Tool:
     parameters: dict[str, Any]  # JSON Schema for the function parameters
     fn: Callable[..., Any] | None = None
 
+    def __repr__(self) -> str:
+        return f"<Tool name={self.name!r}>"
+
     def execute(self, **kwargs: Any) -> Any:
         if self.fn is None:
             raise RuntimeError(f"Tool '{self.name}' has no callable attached.")

@@ -16,7 +16,8 @@ _ALLOWED_ROOT = os.getcwd()
 def _safe_path(filepath: str) -> Path:
     """Resolve *filepath* and ensure it lives under the allowed root."""
     resolved = Path(filepath).resolve()
-    if not str(resolved).startswith(str(Path(_ALLOWED_ROOT).resolve())):
+    allowed = Path(_ALLOWED_ROOT).resolve()
+    if not resolved.is_relative_to(allowed):
         raise PermissionError(f"Access denied: path outside working directory – {resolved}")
     return resolved
 

@@ -21,6 +21,12 @@ class Memory:
         if persist_path and os.path.exists(persist_path):
             self._load()
 
+    def __repr__(self) -> str:
+        return f"<Memory entries={len(self._entries)} persist={self._persist_path!r}>"
+
+    def __len__(self) -> int:
+        return len(self._entries)
+
     # ── public API ──────────────────────────────────────────────
 
     def store(self, key: str, value: str) -> None:

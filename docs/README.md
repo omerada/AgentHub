@@ -140,3 +140,55 @@ Run an agent.
   "output": "..."
 }
 ```
+
+---
+
+## Advanced Features
+
+### Retry with Backoff
+
+The agent automatically retries failed LLM requests up to `max_retries` times with exponential backoff:
+
+```python
+agent = SEOAgent(api_key="...")
+agent.max_retries = 5  # default is 3
+```
+
+### Step Callbacks
+
+Monitor each reasoning step as it happens:
+
+```python
+def on_step(step: dict) -> None:
+    print(f"Tool: {step['tool']} → {step['result'][:100]}")
+
+agent = SEOAgent(on_step=on_step)
+result = agent.run("Analyze example.com")
+```
+
+### Logging
+
+AgentHub uses Python's standard `logging` module under the logger name `agenthub`:
+
+```python
+import logging
+logging.basicConfig(level=logging.DEBUG)
+# Now all agent steps and LLM calls are logged
+```
+
+Or from the CLI:
+
+```bash
+python run_agent.py -v seo "Analyze example.com"
+```
+
+### .env File Support
+
+Create a `.env` file (see `.env.example`) and it will be loaded automatically by the CLI and API server via `python-dotenv`.
+
+### Docker Deployment
+
+```bash
+docker compose up --build
+# API available at http://localhost:8000
+```
